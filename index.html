@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing URL Detection</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <h1>🛡️ Phishing URL Detection</h1>
+            <p class="subtitle">Check if a website is safe or phishing</p>
+        </div>
+
+        <div class="content-section">
+            <div class="form-section">
+                <form action="/" method="post">
+                    <div class="form-group">
+                        <input type="text" class="form-input" name="url" 
+                               placeholder="https://example.com" 
+                               value="{{ url if url }}" required aria-label="Enter URL to check">
+                    </div>
+                    <button type="submit" class="submit-btn">Check URL Safety</button>
+                </form>
+
+                <div class="features-info">
+                    <h3>🔍 How it works</h3>
+                    <p>Our system analyzes 30+ security features including:</p>
+                    <div class="feature-tags">
+                        <span class="feature-tag">URL Length</span>
+                        <span class="feature-tag">HTTPS</span>
+                        <span class="feature-tag">Domain Age</span>
+                        <span class="feature-tag">Google Index</span>
+                        <span class="feature-tag">Page Rank</span>
+                        <span class="feature-tag">Website Traffic</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                {% if error_message %}
+                <div class="result-card error">
+                    <div class="result-icon">⚠️</div>
+                    <h4>Error</h4>
+                    <p>{{ error_message }}</p>
+                </div>
+                {% endif %}
+
+                {% if result %}
+                    {% if result.type == 'safe' %}
+                    <div class="result-card safe">
+                        <div class="result-icon">✅</div>
+                        <h4>Safe Website</h4>
+                        <p class="url-display"><strong>URL:</strong> <a href="{{ url }}" target="_blank" rel="noopener">{{ url }}</a></p>
+                        <p class="result-message">{{ result.message }}</p>
+
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill safe-fill" style="width: {{ result.safety_percentage }}%">
+                                    <span class="progress-text">{{ "%.1f"|format(result.safety_percentage) }}%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <div class="stat-value">{{ "%.1f"|format(result.safety_percentage) }}%</div>
+                                <div class="stat-label">Safety Score</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">{{ "%.1f"|format(result.risk_percentage) }}%</div>
+                                <div class="stat-label">Risk Score</div>
+                            </div>
+                        </div>
+
+                        <a href="{{ url }}" target="_blank" rel="noopener" class="action-btn safe-btn">✅ Continue to Website</a>
+                    </div>
+                    {% else %}
+                    <div class="result-card phishing">
+                        <div class="result-icon">🚨</div>
+                        <h4>Phishing Detected</h4>
+                        <p class="url-display"><strong>URL:</strong> <a href="{{ url }}" target="_blank" rel="noopener">{{ url }}</a></p>
+                        <p class="result-message">{{ result.message }}</p>
+
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill phishing-fill" style="width: {{ result.risk_percentage }}%">
+                                    <span class="progress-text">{{ "%.1f"|format(result.risk_percentage) }}%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <div class="stat-value">{{ "%.1f"|format(result.safety_percentage) }}%</div>
+                                <div class="stat-label">Safety Score</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">{{ "%.1f"|format(result.risk_percentage) }}%</div>
+                                <div class="stat-label">Risk Score</div>
+                            </div>
+                        </div>
+
+                        <a href="{{ url }}" target="_blank" rel="noopener" class="action-btn phishing-btn">⚠️ Proceed with Caution</a>
+                    </div>
+                    {% endif %}
+                {% else %}
+                <div class="placeholder-section">
+                    <div class="placeholder-icon">🔍</div>
+                    <h5>Enter a URL to check safety</h5>
+                    <p>We'll analyze it using machine learning</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <p>© 2025 Phishing URL Detector | Mahmoud Bakir & Jaffar Jned</p>
+        </div>
+    </div>
+</body>
+</html>
